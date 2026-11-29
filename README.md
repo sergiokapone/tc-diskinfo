@@ -1,4 +1,4 @@
-# DiskInfo 1.4.9
+# DiskInfo 1.5
 
 **English** · [Українська](README_UA.md)
 
@@ -11,7 +11,7 @@ analysis (see [what they had and where it is here](#replaces-dirsizecalc-charts-
 disk/volume/device information, duplicates, snapshots and HTML/TXT reports. It does **not** replace the *DirSizeCalc*
 content plugin (WDX) that adds folder-size columns to the file panel: that is a different kind of plugin.
 
-**Download:** [Releases](https://github.com/sergiokapone/tc-diskinfo/releases) → `DiskInfo-1.4.9.zip`
+**Download:** [Releases](https://github.com/sergiokapone/tc-diskinfo/releases) → `DiskInfo-1.5.zip`
 (open it in Total Commander, press Enter, confirm — TC installs it).
 
 ![Analysis: treemap](screenshots/treemap-en.png)
@@ -48,17 +48,18 @@ content plugin (WDX) that adds folder-size columns to the file panel: that is a 
 |---|---|
 | `V` | graphic / text view (also the "View" item in the status bar) |
 | `I` | show / hide the key hints and help lines (also the (i) icon at the top right) |
+| `K` | show / hide the treemap of the Analysis tab (`Treemap=` in the ini) |
 | `S` / `A` | scan the folder / the whole drive |
 | `U` | find duplicates |
 | `Z` | save a snapshot |
 | `H` / `Shift+H` | HTML report / Markdown report (the TXT report is in the right-click menu) |
 | `O` | sort the folder list: size / name / type / date (also the ▾ menu of the list heading or the sorting in the status bar) |
 | `M` | file filter (masks) |
-| `Delete` | move the list row under the mouse to the Recycle Bin |
+| `Delete` | move the row under the mouse (folder list or largest files) to the Recycle Bin |
 | `D` | sizes as "size on disk" (rounded up to the cluster), rescans |
 | `X` | stop the scan |
 | `Backspace` | up one folder |
-| right click | **context menu** with everything above (the keys are shown in it); on a row of the folder list also: open, copy path, show in Explorer, delete |
+| right click | **context menu** with everything above (the keys are shown in it); on a row of the folder list or of the largest files also: open, copy path, show in the other Total Commander panel, show in Explorer, delete |
 | `Ctrl+E` / `Ctrl+C` | copy the table (TSV, for Excel) / copy the tab |
 | `T` / `L` | theme / language |
 | `F5` | refresh |
@@ -68,7 +69,7 @@ Click on a path copies it; **Shift+click** shows the file in Explorer. In the fo
 
 ## Install
 
-1. Open `DiskInfo-1.4.9.zip` in Total Commander (Enter) and confirm, **or** Configuration → Options →
+1. Open `DiskInfo-1.5.zip` in Total Commander (Enter) and confirm, **or** Configuration → Options →
    Plugins → Lister plugins (WLX) → Add, pick `DiskInfo.wlx64`.
 2. To make it open on folders in Quick View, set its detect string to `EXT=""` and keep it above other
    plugins that also use `EXT=""` (e.g. VisualDirSize). The plugin refuses plain files unless you force it
@@ -129,6 +130,12 @@ click a folder row to drill down.
 Not in the old plugins: volume and device information, NVMe health, duplicates, snapshots, size on disk, 32 and 64 bit builds, Ukrainian, Russian and English.
 
 ## Changes
+
+### 1.5
+- **+** Right-click menu: "Show in the other TC panel" opens the folder or puts the cursor on the file in the neighbouring Total Commander panel (in Quick View: the file panel; in a Lister window: the target panel)
+- **+** Largest files have the same right-click menu as the folder list (copy path, other TC panel, Explorer, Recycle Bin); `Delete` works on them too
+- **+** The treemap can be switched off: key `K`, the menu item "Map (treemap)" or `Treemap=0` in the ini
+- **~** The snapshot hint names key `Z` and the right-click menu (it still said `P`)
 
 ### 1.4.9
 - **+** Version information in the DLLs (Properties > Details: version, author, copyright, description), for plugin managers

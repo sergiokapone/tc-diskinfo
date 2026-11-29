@@ -1,4 +1,4 @@
-DiskInfo 1.4.9 - Lister plugin for Total Commander (32 and 64 bit)
+DiskInfo 1.5 - Lister plugin for Total Commander (32 and 64 bit)
 =================================================================
 
 Detailed disk information plus a DirSizeCalc-style space analyzer with an
@@ -31,7 +31,7 @@ USAGE
   F3 on any file - then press 4 / pick the plugin to inspect that file's drive.
   Keys: V graphic/text view, S scan folder, A scan whole drive, U find duplicates, Z save snapshot,
         H HTML report, Shift+H Markdown report, D size on disk, X stop,
-        O sort by size/name/type/date, M file filter, Delete to the Recycle Bin, Backspace = up, right click = context menu (all actions, keys shown),
+        K treemap on/off, O sort by size/name/type/date, M file filter, Delete to the Recycle Bin, Backspace = up, right click = context menu (all actions, keys shown),
         Ctrl+E copy table, Ctrl+C copy tab, T theme, L language, F5 refresh,
         Left/Right/Tab switch tabs.
 
@@ -58,11 +58,17 @@ SETTINGS
   DiskInfo.ini (next to the plugin; see DiskInfo.ini.example): Language=auto|uk|ru|en,
   View=graphic|text, Theme=auto|dark|light, SizeOnDisk=0|1, Exclude=name1;name2,
   Sort=size|name|type|date, Filter=*.jpg;*.png, FilterExclude=0|1, AutoUpdate=0|1,
-  Hints=1|0.
-  The keys L, V, T, D, I, the sort menu and the view switch save the choice there; the
+  Hints=1|0, Treemap=1|0.
+  The keys L, V, T, D, I, K, the sort menu and the view switch save the choice there; the
   file is read on every open.
 
 CHANGES
+  1.5
+  [+] Right-click menu: "Show in the other TC panel" (folder, or cursor on the file).
+  [+] Largest files: the same right-click menu as the folder list; Delete works on them.
+  [+] Treemap can be switched off: key K, menu item "Map (treemap)", Treemap=0 in the ini.
+  [~] Snapshot hint names key Z (it still said P).
+
   1.4.9
   [+] Version information in the DLLs (Properties > Details), for plugin managers.
   [+] Smooth (anti-aliased) shapes: donut chart, rounded bars, buttons, tiles, the (i) icon (GDI+).
