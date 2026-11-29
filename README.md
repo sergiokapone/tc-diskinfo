@@ -1,4 +1,4 @@
-# DiskInfo 1.5.1
+# DiskInfo 1.5.2
 
 **English** · [Українська](README_UA.md)
 
@@ -11,7 +11,7 @@ analysis (see [what they had and where it is here](#replaces-dirsizecalc-charts-
 disk/volume/device information, duplicates, snapshots and HTML/TXT reports. It does **not** replace the *DirSizeCalc*
 content plugin (WDX) that adds folder-size columns to the file panel: that is a different kind of plugin.
 
-**Download:** [Releases](https://github.com/sergiokapone/tc-diskinfo/releases) → `DiskInfo-1.5.1.zip`
+**Download:** [Releases](https://github.com/sergiokapone/tc-diskinfo/releases) → `DiskInfo-1.5.2.zip`
 (open it in Total Commander, press Enter, confirm — TC installs it).
 
 ![Analysis: treemap](screenshots/treemap-en.png)
@@ -53,7 +53,7 @@ content plugin (WDX) that adds folder-size columns to the file panel: that is a 
 | `U` | find duplicates |
 | `Z` | save a snapshot |
 | `H` / `Shift+H` | HTML report / Markdown report (the TXT report is in the right-click menu) |
-| `O` | sort the folder list: size / name / type / date (also a click on a column heading of the list or the sorting in the status bar) |
+| `O` | sort the folder list: size / name / type / date (also a click on a column heading of the list; a second click on "Name" sorts by type) |
 | `M` | file filter (masks) |
 | `Delete` | move the row under the mouse (folder list or largest files) to the Recycle Bin |
 | `D` | sizes as "size on disk" (rounded up to the cluster), rescans |
@@ -69,7 +69,7 @@ Click on a path copies it; **Shift+click** shows the file in Explorer. In the fo
 
 ## Install
 
-1. Open `DiskInfo-1.5.1.zip` in Total Commander (Enter) and confirm, **or** Configuration → Options →
+1. Open `DiskInfo-1.5.2.zip` in Total Commander (Enter) and confirm, **or** Configuration → Options →
    Plugins → Lister plugins (WLX) → Add, pick `DiskInfo.wlx64`.
 2. To make it open on folders in Quick View, set its detect string to `EXT=""` and keep it above other
    plugins that also use `EXT=""` (e.g. VisualDirSize). The plugin refuses plain files unless you force it
@@ -130,6 +130,11 @@ click a folder row to drill down.
 Not in the old plugins: volume and device information, NVMe health, duplicates, snapshots, size on disk, 32 and 64 bit builds, Ukrainian, Russian and English.
 
 ## Changes
+
+### 1.5.2
+- **~** Text view: the folder list has column headings too (Name, %, Size, Files/date); a click sorts
+- **~** A second click on "Name" sorts by type ("Name (by type)"), in both views
+- **~** The status bar shows when the scan ended and how long it took instead of the sorting (the headings sort now)
 
 ### 1.5.1
 - **~** Analysis tab: one compact toolbar (Up, the open folder and its size, the scan buttons) instead of a title, big buttons and the path twice

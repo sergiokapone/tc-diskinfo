@@ -1,4 +1,4 @@
-DiskInfo 1.5.1 - Lister plugin for Total Commander (32 and 64 bit)
+DiskInfo 1.5.2 - Lister plugin for Total Commander (32 and 64 bit)
 =================================================================
 
 Detailed disk information plus a DirSizeCalc-style space analyzer with an
@@ -63,6 +63,11 @@ SETTINGS
   file is read on every open.
 
 CHANGES
+  1.5.2
+  [~] Text view: the folder list has column headings (Name, %, Size, Files/date); click = sort.
+  [~] A second click on "Name" sorts by type, in both views.
+  [~] Status bar: when the scan ended and how long it took, instead of the sorting.
+
   1.5.1
   [~] Analysis tab: one compact toolbar instead of a title, big buttons and the path twice.
   [~] Folder list is a table: Name, Files, Modified, Size, % with headings (click = sort), icons.
