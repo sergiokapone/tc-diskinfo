@@ -1,5 +1,5 @@
 [DiskInfo]
-; Language: auto (system UI language) | uk | ru | en.  In the viewer: key L cycles languages.
+; Language: auto (system UI language) | uk | ru | en.  In the viewer: key G cycles languages (L too, except in a Lister window).
 Language=auto
 ; View: graphic (default) | text (monospace console-style view with block progress bars).  In the viewer: key V toggles.
 View=graphic

@@ -32,7 +32,7 @@ USAGE
   Keys: V graphic/text view, S scan folder, A scan whole drive, U find duplicates, Z save snapshot,
         H HTML report, Shift+H Markdown report, D size on disk, X stop,
         K treemap on/off, O sort by size/name/type/date, M file filter, Delete to the Recycle Bin, Backspace = up, right click = context menu (all actions, keys shown),
-        Ctrl+E copy table, Ctrl+C copy tab, T theme, L language, R rescan after a change,
+        Ctrl+E copy table, Ctrl+C copy tab, T theme, G language, R rescan after a change,
         Left/Right/Tab switch tabs.
 
 INSTALL
@@ -52,7 +52,7 @@ TEXT VIEW
 LANGUAGE
   By default follows the Windows UI language (other -> English). To fix it,
   copy DiskInfo.ini.example to DiskInfo.ini next to the plugin and set
-  Language=auto|uk|ru|en. In the viewer the L key cycles languages.
+  Language=auto|uk|ru|en. In the viewer the G key cycles languages.
 
 SETTINGS
   DiskInfo.ini (next to the plugin; see DiskInfo.ini.example): Language=auto|uk|ru|en,
@@ -67,6 +67,7 @@ CHANGES
   [~] Analysis tab: one compact toolbar instead of a title, big buttons and the path twice.
   [~] Folder list is a table: Name, Files, Modified, Size, % with headings (click = sort), icons.
   [~] Statistics bars in one colour.
+  [!] Language: key G (L never reached the plugin in a Lister window).
   [!] Rescan after a change: key R or a click on the banner (F5 opened Lister's search).
 
   1.5

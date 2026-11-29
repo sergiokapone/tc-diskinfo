@@ -61,7 +61,7 @@ content plugin (WDX) that adds folder-size columns to the file panel: that is a 
 | `Backspace` | up one folder |
 | right click | **context menu** with everything above (the keys are shown in it); on a row of the folder list or of the largest files also: open, copy path, show in the other Total Commander panel, show in Explorer, delete |
 | `Ctrl+E` / `Ctrl+C` | copy the table (TSV, for Excel) / copy the tab |
-| `T` / `L` | theme / language |
+| `T` / `G` | theme / language (`L` works too, but not in a Lister window) |
 | `R` | scan again after the folder changed (`F5` works in Quick View; in a Lister window F5 belongs to Lister) |
 | `←` `→`, `Tab` | switch tabs |
 
@@ -78,7 +78,7 @@ Click on a path copies it; **Shift+click** shows the file in Explorer. In the fo
 ## Settings
 
 `DiskInfo.ini` next to the plugin (see `DiskInfo.ini.example`); it is read on every open.
-Keys `L`, `V`, `T`, `D`, `I`, the sort menu and the view switch save their choice there.
+Keys `G`, `V`, `T`, `D`, `I`, the sort menu and the view switch save their choice there.
 
 | Key | Values |
 |---|---|
@@ -135,6 +135,7 @@ Not in the old plugins: volume and device information, NVMe health, duplicates, 
 - **~** Analysis tab: one compact toolbar (Up, the open folder and its size, the scan buttons) instead of a title, big buttons and the path twice
 - **~** The folder list is a table: columns Name, Files, Modified, Size, % with headings (click = sort), file and folder icons, folders in bold, the share as a quiet bar behind the name
 - **~** Bars of the statistics are one colour; colours stay only where they mean something (file types, the map)
+- **!** Language: key `G` (in a Lister window `L` never reached the plugin)
 - **!** Rescan after a change: key `R` and a click on the banner (in a Lister window F5 opened Lister's own search)
 
 ### 1.5
