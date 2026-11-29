@@ -24,3 +24,5 @@ Hints=1
 Treemap=1
 ; AutoUpdate: 0 (default) a banner says that the folder changed, a click on it or R rescans | 1 rescan by itself a few seconds after the changes stop.
 AutoUpdate=0
+; Everything: 0 (default) the scan reads the disk | 1 take files, sizes and dates from a running Everything (voidtools, 1.4 or 1.5); folders excluded in Everything are missing; without Everything the disk is read.  In the viewer: key E or the right-click menu.
+Everything=0

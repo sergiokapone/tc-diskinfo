@@ -1,4 +1,4 @@
-# DiskInfo 1.5.2
+# DiskInfo 1.6
 
 **English** · [Українська](README_UA.md)
 
@@ -11,7 +11,7 @@ analysis (see [what they had and where it is here](#replaces-dirsizecalc-charts-
 disk/volume/device information, duplicates, snapshots and HTML/TXT reports. It does **not** replace the *DirSizeCalc*
 content plugin (WDX) that adds folder-size columns to the file panel: that is a different kind of plugin.
 
-**Download:** [Releases](https://github.com/sergiokapone/tc-diskinfo/releases) → `DiskInfo-1.5.2.zip`
+**Download:** [Releases](https://github.com/sergiokapone/tc-diskinfo/releases) → `DiskInfo-1.6.zip`
 (open it in Total Commander, press Enter, confirm — TC installs it).
 
 ![Analysis: treemap](screenshots/treemap-en.png)
@@ -49,6 +49,7 @@ content plugin (WDX) that adds folder-size columns to the file panel: that is a 
 | `V` | graphic / text view (also the "View" item in the status bar) |
 | `I` | show / hide the key hints and help lines (also the (i) icon at the top right) |
 | `K` | show / hide the treemap of the Analysis tab (`Treemap=` in the ini) |
+| `E` | take the scan from the [Everything](https://www.voidtools.com/) index (on / off, also the "Everything" item in the status bar; `Everything=` in the ini) |
 | `S` / `A` | scan the folder / the whole drive |
 | `U` | find duplicates |
 | `Z` | save a snapshot |
@@ -56,20 +57,21 @@ content plugin (WDX) that adds folder-size columns to the file panel: that is a 
 | `O` | sort the folder list: size / name / type / date (also a click on a column heading of the list; a second click on "Name" sorts by type) |
 | `M` | file filter (masks) |
 | `Delete` | move the row under the mouse (folder list or largest files) to the Recycle Bin |
+| `W` | show the row under the mouse in the other Total Commander panel (also Ctrl+click) |
 | `D` | sizes as "size on disk" (rounded up to the cluster), rescans |
 | `X` | stop the scan |
-| `Backspace` | up one folder |
+| `Backspace` | up one folder; at the top of the scan it scans the parent folder, up to the drive root |
 | right click | **context menu** with everything above (the keys are shown in it); on a row of the folder list or of the largest files also: open, copy path, show in the other Total Commander panel, show in Explorer, delete |
 | `Ctrl+E` / `Ctrl+C` | copy the table (TSV, for Excel) / copy the tab |
 | `T` / `G` | theme / language (`L` works too, but not in a Lister window) |
 | `R` | scan again after the folder changed (`F5` works in Quick View; in a Lister window F5 belongs to Lister) |
 | `←` `→`, `Tab` | switch tabs |
 
-Click on a path copies it; **Shift+click** shows the file in Explorer. In the folder list a click on a folder enters it.
+Click on a path copies it; **Shift+click** shows the file in Explorer, **Ctrl+click** in the other Total Commander panel. In the folder list a click on a folder enters it.
 
 ## Install
 
-1. Open `DiskInfo-1.5.2.zip` in Total Commander (Enter) and confirm, **or** Configuration → Options →
+1. Open `DiskInfo-1.6.zip` in Total Commander (Enter) and confirm, **or** Configuration → Options →
    Plugins → Lister plugins (WLX) → Add, pick `DiskInfo.wlx64`.
 2. To make it open on folders in Quick View, set its detect string to `EXT=""` and keep it above other
    plugins that also use `EXT=""` (e.g. VisualDirSize). The plugin refuses plain files unless you force it
@@ -78,7 +80,7 @@ Click on a path copies it; **Shift+click** shows the file in Explorer. In the fo
 ## Settings
 
 `DiskInfo.ini` next to the plugin (see `DiskInfo.ini.example`); it is read on every open.
-Keys `G`, `V`, `T`, `D`, `I`, the sort menu and the view switch save their choice there.
+Keys `G`, `V`, `T`, `D`, `I`, `K`, `E`, the sort menu and the view switch save their choice there.
 
 | Key | Values |
 |---|---|
@@ -93,6 +95,7 @@ Keys `G`, `V`, `T`, `D`, `I`, the sort menu and the view switch save their choic
 | `Filter` | file masks, e.g. `*.jpg;*.png`; only these files are counted |
 | `FilterExclude` | `1`: count everything except the files matching `Filter` |
 | `AutoUpdate` | `1`: rescan by itself a few seconds after the folder stops changing (default `0`: a banner, click it or press `R`) |
+| `Everything` | `1`: take the scan from the Everything index when Everything is running (default `0`: read the disk) |
 
 ## Features in detail
 
@@ -105,6 +108,8 @@ folder shows what grew, shrank, appeared or vanished.
 **Reports.** `H` writes `DiskInfo-reports\<name>.html` next to the plugin and opens it in the browser; `Shift+H` writes the same as Markdown (`.md`, tables; renders on GitHub and in any Markdown viewer), the "TXT report" button as plain text.
 
 **Filter.** `M` (the status bar at the bottom of the Analysis tab shows the active filter and a click on it opens the dialog) takes masks with `*` and `?` separated by `;`. Only the matching files are counted, or with the checkbox everything except them. There are no regular expressions.
+
+**Everything.** With `Everything=1` (key `E`, or "Use Everything" in the right-click menu) the scan asks a running [Everything](https://www.voidtools.com/) 1.4 or 1.5 for the files, sizes and dates under the folder instead of reading the disk: a whole drive takes seconds instead of minutes. The status bar has a switch "Everything: on / off". The result is what Everything has indexed: folders excluded in Everything (Options → Exclude, e.g. `.git` or `*cache*`) are missing from the sizes too. When Everything is not running, the folder is not in its index or sizes are not indexed, the normal scan runs and the status bar says so. The file list of the open folder, size on disk (`D`) and the duplicate search still read the disk.
 
 **Change watch.** After a scan the folder is watched. When something changes a banner and a Refresh button appear (click the banner or press `R`); the rescan comes back to the sub-folder you had open. `AutoUpdate=1` does it by itself.
 
@@ -130,6 +135,11 @@ click a folder row to drill down.
 Not in the old plugins: volume and device information, NVMe health, duplicates, snapshots, size on disk, 32 and 64 bit builds, Ukrainian, Russian and English.
 
 ## Changes
+
+### 1.6
+- **+** Everything: `Everything=1` (key `E`, menu "Use Everything") takes the scan from the Everything index (1.4 and 1.5); off by default, the normal scan runs when Everything cannot be used
+- **+** "Show in the other TC panel" on Ctrl+click and on key `W` (the row under the mouse)
+- **~** Up (`Backspace`, the button, `[ .. ]`) goes on above the scanned folder: it scans the parent folder, up to the drive root; at the drive root the button is hidden
 
 ### 1.5.2
 - **~** Text view: the folder list has column headings too (Name, %, Size, Files/date); a click sorts
