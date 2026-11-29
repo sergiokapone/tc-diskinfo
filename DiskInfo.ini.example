@@ -22,5 +22,5 @@ FilterExclude=0
 Hints=1
 ; Treemap: 1 (default) the Analysis tab shows the map of the open folder | 0 no map, the folder list comes right after the path.  In the viewer: key K or the right-click menu.
 Treemap=1
-; AutoUpdate: 0 (default) a banner says that the folder changed, F5 rescans | 1 rescan by itself a few seconds after the changes stop.
+; AutoUpdate: 0 (default) a banner says that the folder changed, a click on it or R rescans | 1 rescan by itself a few seconds after the changes stop.
 AutoUpdate=0

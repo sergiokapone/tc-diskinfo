@@ -1,4 +1,4 @@
-# DiskInfo 1.5
+# DiskInfo 1.5.1
 
 **English** · [Українська](README_UA.md)
 
@@ -11,7 +11,7 @@ analysis (see [what they had and where it is here](#replaces-dirsizecalc-charts-
 disk/volume/device information, duplicates, snapshots and HTML/TXT reports. It does **not** replace the *DirSizeCalc*
 content plugin (WDX) that adds folder-size columns to the file panel: that is a different kind of plugin.
 
-**Download:** [Releases](https://github.com/sergiokapone/tc-diskinfo/releases) → `DiskInfo-1.5.zip`
+**Download:** [Releases](https://github.com/sergiokapone/tc-diskinfo/releases) → `DiskInfo-1.5.1.zip`
 (open it in Total Commander, press Enter, confirm — TC installs it).
 
 ![Analysis: treemap](screenshots/treemap-en.png)
@@ -53,7 +53,7 @@ content plugin (WDX) that adds folder-size columns to the file panel: that is a 
 | `U` | find duplicates |
 | `Z` | save a snapshot |
 | `H` / `Shift+H` | HTML report / Markdown report (the TXT report is in the right-click menu) |
-| `O` | sort the folder list: size / name / type / date (also the ▾ menu of the list heading or the sorting in the status bar) |
+| `O` | sort the folder list: size / name / type / date (also a click on a column heading of the list or the sorting in the status bar) |
 | `M` | file filter (masks) |
 | `Delete` | move the row under the mouse (folder list or largest files) to the Recycle Bin |
 | `D` | sizes as "size on disk" (rounded up to the cluster), rescans |
@@ -62,14 +62,14 @@ content plugin (WDX) that adds folder-size columns to the file panel: that is a 
 | right click | **context menu** with everything above (the keys are shown in it); on a row of the folder list or of the largest files also: open, copy path, show in the other Total Commander panel, show in Explorer, delete |
 | `Ctrl+E` / `Ctrl+C` | copy the table (TSV, for Excel) / copy the tab |
 | `T` / `L` | theme / language |
-| `F5` | refresh |
+| `R` | scan again after the folder changed (`F5` works in Quick View; in a Lister window F5 belongs to Lister) |
 | `←` `→`, `Tab` | switch tabs |
 
 Click on a path copies it; **Shift+click** shows the file in Explorer. In the folder list a click on a folder enters it.
 
 ## Install
 
-1. Open `DiskInfo-1.5.zip` in Total Commander (Enter) and confirm, **or** Configuration → Options →
+1. Open `DiskInfo-1.5.1.zip` in Total Commander (Enter) and confirm, **or** Configuration → Options →
    Plugins → Lister plugins (WLX) → Add, pick `DiskInfo.wlx64`.
 2. To make it open on folders in Quick View, set its detect string to `EXT=""` and keep it above other
    plugins that also use `EXT=""` (e.g. VisualDirSize). The plugin refuses plain files unless you force it
@@ -92,7 +92,7 @@ Keys `L`, `V`, `T`, `D`, `I`, the sort menu and the view switch save their choic
 | `Hints` | `1` (default) key hints and help lines shown, `0` folded into the (i) icon |
 | `Filter` | file masks, e.g. `*.jpg;*.png`; only these files are counted |
 | `FilterExclude` | `1`: count everything except the files matching `Filter` |
-| `AutoUpdate` | `1`: rescan by itself a few seconds after the folder stops changing (default `0`: a banner and F5) |
+| `AutoUpdate` | `1`: rescan by itself a few seconds after the folder stops changing (default `0`: a banner, click it or press `R`) |
 
 ## Features in detail
 
@@ -106,7 +106,7 @@ folder shows what grew, shrank, appeared or vanished.
 
 **Filter.** `M` (the status bar at the bottom of the Analysis tab shows the active filter and a click on it opens the dialog) takes masks with `*` and `?` separated by `;`. Only the matching files are counted, or with the checkbox everything except them. There are no regular expressions.
 
-**Change watch.** After a scan the folder is watched. When something changes a banner and a Refresh button appear (`F5`); the rescan comes back to the sub-folder you had open. `AutoUpdate=1` does it by itself.
+**Change watch.** After a scan the folder is watched. When something changes a banner and a Refresh button appear (click the banner or press `R`); the rescan comes back to the sub-folder you had open. `AutoUpdate=1` does it by itself.
 
 **Delete.** Put the mouse on a row of the folder list and press `Delete`: after a confirmation the folder or file goes to the Recycle Bin and the scan is refreshed.
 
@@ -130,6 +130,12 @@ click a folder row to drill down.
 Not in the old plugins: volume and device information, NVMe health, duplicates, snapshots, size on disk, 32 and 64 bit builds, Ukrainian, Russian and English.
 
 ## Changes
+
+### 1.5.1
+- **~** Analysis tab: one compact toolbar (Up, the open folder and its size, the scan buttons) instead of a title, big buttons and the path twice
+- **~** The folder list is a table: columns Name, Files, Modified, Size, % with headings (click = sort), file and folder icons, folders in bold, the share as a quiet bar behind the name
+- **~** Bars of the statistics are one colour; colours stay only where they mean something (file types, the map)
+- **!** Rescan after a change: key `R` and a click on the banner (in a Lister window F5 opened Lister's own search)
 
 ### 1.5
 - **+** Right-click menu: "Show in the other TC panel" opens the folder or puts the cursor on the file in the neighbouring Total Commander panel (in Quick View: the file panel; in a Lister window: the target panel)

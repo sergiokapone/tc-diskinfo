@@ -1,4 +1,4 @@
-DiskInfo 1.5 - Lister plugin for Total Commander (32 and 64 bit)
+DiskInfo 1.5.1 - Lister plugin for Total Commander (32 and 64 bit)
 =================================================================
 
 Detailed disk information plus a DirSizeCalc-style space analyzer with an
@@ -21,7 +21,7 @@ TABS
                 or by name); click a folder to enter it, a file to copy its path, Delete moves the
                 row under the mouse to the Recycle Bin
               - file mask filter (*.jpg;*.png, or "all but")
-              - the folder is watched: a banner and the Refresh button (F5) when it changes
+              - the folder is watched: a banner and the Refresh button (R) when it changes
                 (AutoUpdate=1 rescans by itself)
               - 30 largest files (click copies the path)
               - copy the folder table to the clipboard (TSV, for Excel)
@@ -32,7 +32,7 @@ USAGE
   Keys: V graphic/text view, S scan folder, A scan whole drive, U find duplicates, Z save snapshot,
         H HTML report, Shift+H Markdown report, D size on disk, X stop,
         K treemap on/off, O sort by size/name/type/date, M file filter, Delete to the Recycle Bin, Backspace = up, right click = context menu (all actions, keys shown),
-        Ctrl+E copy table, Ctrl+C copy tab, T theme, L language, F5 refresh,
+        Ctrl+E copy table, Ctrl+C copy tab, T theme, L language, R rescan after a change,
         Left/Right/Tab switch tabs.
 
 INSTALL
@@ -63,6 +63,12 @@ SETTINGS
   file is read on every open.
 
 CHANGES
+  1.5.1
+  [~] Analysis tab: one compact toolbar instead of a title, big buttons and the path twice.
+  [~] Folder list is a table: Name, Files, Modified, Size, % with headings (click = sort), icons.
+  [~] Statistics bars in one colour.
+  [!] Rescan after a change: key R or a click on the banner (F5 opened Lister's search).
+
   1.5
   [+] Right-click menu: "Show in the other TC panel" (folder, or cursor on the file).
   [+] Largest files: the same right-click menu as the folder list; Delete works on them.
