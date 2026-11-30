@@ -1,4 +1,4 @@
-# DiskInfo 1.7.1
+# DiskInfo 1.8
 
 **English** · [Українська](README_UA.md)
 
@@ -11,7 +11,7 @@ analysis (see [what they had and where it is here](#replaces-dirsizecalc-charts-
 disk/volume/device information, duplicates, snapshots and HTML/TXT reports. It does **not** replace the *DirSizeCalc*
 content plugin (WDX) that adds folder-size columns to the file panel: that is a different kind of plugin.
 
-**Download:** [Releases](https://github.com/sergiokapone/tc-diskinfo/releases) → `DiskInfo-1.7.1.zip`
+**Download:** [Releases](https://github.com/sergiokapone/tc-diskinfo/releases) → `DiskInfo-1.8.zip`
 (open it in Total Commander, press Enter, confirm — TC installs it).
 
 ![Analysis: treemap](screenshots/treemap-en.png)
@@ -21,7 +21,7 @@ content plugin (WDX) that adds folder-size columns to the file panel: that is a 
 | Tab | What it shows |
 |---|---|
 | **Volume** | label, serial, file system, GUID, mount points, cluster size, free space (quota aware), NTFS internals (`$MFT`), file system feature flags |
-| **Device** | vendor, model, firmware, bus, SSD or HDD, TRIM, logical/physical sector (512n/512e/4Kn), write cache, GPT/MBR, partition alignment; **drive health**: temperature and the NVMe health log (wear, power-on hours, data written/read, unsafe shutdowns, media errors) |
+| **Device** | vendor, model, firmware, bus, SSD or HDD, TRIM, logical/physical sector (512n/512e/4Kn), write cache, GPT/MBR, partition alignment; **drive health** with a verdict: temperature, the NVMe health log (wear, power-on hours, data written/read, unsafe shutdowns, media errors) or SMART of SATA drives (failure prediction, reallocated / pending / uncorrectable sectors, CRC errors, hours); with `SmartCheck=1` a warning in the tab bar when the drive is not healthy |
 | **All drives** | a card for every drive letter with a usage bar; click to inspect |
 | **Analysis** | background scan of a folder or a whole drive: treemap (click a folder to drill down), folder list with sub-folders **and files** (sort by size, name, type or date, Delete to the Recycle Bin), file mask filter, file types, heaviest extensions, files by age and by size, 30 largest files, what changed since the last snapshot; notices when the folder changes |
 | **Duplicates** | duplicate files in the folder, groups sorted by wasted space |
@@ -73,7 +73,7 @@ Click on a path copies it; **Shift+click** shows the file in Explorer, **Ctrl+cl
 
 ## Install
 
-1. Open `DiskInfo-1.7.1.zip` in Total Commander (Enter) and confirm, **or** Configuration → Options →
+1. Open `DiskInfo-1.8.zip` in Total Commander (Enter) and confirm, **or** Configuration → Options →
    Plugins → Lister plugins (WLX) → Add, pick `DiskInfo.wlx64`.
 2. To make it open on folders in Quick View, set its detect string to `EXT=""` and keep it above other
    plugins that also use `EXT=""` (e.g. VisualDirSize). The plugin refuses plain files unless you force it
@@ -103,6 +103,7 @@ Keys `G`, `V`, `T`, `D`, `I`, `K`, `E`, the sort menu and the view switch save t
 | `RightClick` | `menu` (default) or `up`: a short right click goes up a folder, a right press held for half a second or Shift+right click opens the menu |
 | `SnapshotDir` / `ReportDir` | where snapshots / reports are written (default: `DiskInfo-snapshots` / `DiskInfo-reports` next to the plugin); environment variables work, e.g. `%TEMP%\DiskInfo-snapshots`; a relative path is next to the plugin |
 | `FilesToo` | `1` (default): F3 on a file and key `4` show the drive of the file; `0`: the plugin opens only on folders |
+| `SmartCheck` | `1`: every time the viewer opens or the drive changes, a drive that is not healthy (SMART / NVMe health) gets a red warning in the tab bar; a click on it opens the Device tab (default `0`; also in the right-click menu) |
 
 ## Features in detail
 
@@ -142,6 +143,10 @@ click a folder row to drill down.
 Not in the old plugins: volume and device information, NVMe health, duplicates, snapshots, size on disk, 32 and 64 bit builds, Ukrainian, Russian and English.
 
 ## Changes
+
+### 1.8
+- **+** Device tab: SMART of SATA drives without admin rights (failure prediction, reallocated / pending / uncorrectable sectors, UDMA CRC errors, temperature, power-on hours, power cycles) and a verdict line for SATA and NVMe drives
+- **+** `SmartCheck=1` (or "Warn about the SMART status" in the right-click menu): a warning in the tab bar when the drive of the open volume is not healthy; a click opens the Device tab (thanks, Galizza)
 
 ### 1.7.1
 - **~** `RightClick=up`: a right press held for half a second opens the menu (on release); a short click goes up

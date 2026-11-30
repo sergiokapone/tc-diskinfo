@@ -38,3 +38,5 @@ SnapshotDir=
 ReportDir=
 ; FilesToo: 1 (default) F3 on a file / key 4 in Lister shows the drive of that file | 0 the plugin opens only on folders.
 FilesToo=1
+; SmartCheck: 1 = when the viewer opens or the drive changes, a drive that is not healthy (SMART / NVMe health) gets a red warning in the tab bar (a click opens the Device tab) | 0 (default) no warning; the Device tab always shows the drive health.
+SmartCheck=0

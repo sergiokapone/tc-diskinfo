@@ -1,4 +1,4 @@
-DiskInfo 1.7.1 - Lister plugin for Total Commander (32 and 64 bit)
+DiskInfo 1.8 - Lister plugin for Total Commander (32 and 64 bit)
 =================================================================
 
 Detailed disk information plus a DirSizeCalc-style space analyzer with an
@@ -9,7 +9,8 @@ TABS
               free space (quota aware), NTFS internals ($MFT), FS feature flags
   Device      vendor, model, firmware, bus, SSD or HDD, TRIM, logical/physical
               sector (512n/512e/4Kn), write cache, GPT/MBR, partition alignment
-              (partition table needs administrator rights)
+              (partition table needs administrator rights); drive health with a
+              verdict: NVMe health log or SMART of SATA drives
   Duplicates  duplicate files in the folder (see CHANGES, 1.3)
   All drives  cards for every drive letter with usage bars; click to inspect
   Analysis    background scan of a folder or whole drive:
@@ -59,11 +60,17 @@ SETTINGS
   View=graphic|text, Theme=auto|dark|light, SizeOnDisk=0|1, Exclude=name1;name2,
   Sort=size|name|type|date, Filter=*.jpg;*.png, FilterExclude=0|1, AutoUpdate=0|1,
   Hints=1|0, Treemap=1|0, Everything=0|1, Zoom=100..300, Font=, FontMono=, RightClick=menu|up,
-  SnapshotDir=, ReportDir= (e.g. %TEMP%\DiskInfo-snapshots), FilesToo=1|0 (0 = folders only).
+  SnapshotDir=, ReportDir= (e.g. %TEMP%\DiskInfo-snapshots), FilesToo=1|0 (0 = folders only),
+  SmartCheck=0|1 (1 = a warning in the tab bar when the drive is not healthy).
   The keys G, V, T, D, I, K, E, the sort menu and the view switch save the choice there; the
   file is read on every open.
 
 CHANGES
+  1.8
+  [+] Device tab: SMART of SATA drives without admin rights (failure prediction, bad sectors,
+      CRC errors, hours) and a verdict line for SATA and NVMe drives.
+  [+] SmartCheck=1 (or the right-click menu): a warning in the tab bar when the drive is not
+      healthy; a click opens the Device tab. Thanks, Galizza.
   1.7.1
   [~] RightClick=up: a right press held for half a second opens the menu; a short click goes up.
   [~] Every folder tile can be entered (also without sub-folders); tiles have a minimum size.
