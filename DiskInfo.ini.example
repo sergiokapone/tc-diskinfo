@@ -31,7 +31,7 @@ Zoom=100
 ; Font: font of the view (default Segoe UI).  FontMono: monospaced font of the text view (default Cascadia Mono, else Consolas).
 Font=Segoe UI
 FontMono=
-; RightClick: menu (default) | up = the right button goes up a folder, Shift+right click opens the menu.  The mouse Back button always goes up.
+; RightClick: menu (default) | up = a short right click goes up a folder; a right press held for half a second or Shift+right click opens the menu.  The mouse Back button always goes up.
 RightClick=menu
 ; SnapshotDir / ReportDir: where snapshots / reports go; empty = DiskInfo-snapshots / DiskInfo-reports next to the plugin; environment variables work (%TEMP%\DiskInfo-snapshots); relative = next to the plugin.
 SnapshotDir=

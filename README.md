@@ -1,4 +1,4 @@
-# DiskInfo 1.7
+# DiskInfo 1.7.1
 
 **English** · [Українська](README_UA.md)
 
@@ -11,7 +11,7 @@ analysis (see [what they had and where it is here](#replaces-dirsizecalc-charts-
 disk/volume/device information, duplicates, snapshots and HTML/TXT reports. It does **not** replace the *DirSizeCalc*
 content plugin (WDX) that adds folder-size columns to the file panel: that is a different kind of plugin.
 
-**Download:** [Releases](https://github.com/sergiokapone/tc-diskinfo/releases) → `DiskInfo-1.7.zip`
+**Download:** [Releases](https://github.com/sergiokapone/tc-diskinfo/releases) → `DiskInfo-1.7.1.zip`
 (open it in Total Commander, press Enter, confirm — TC installs it).
 
 ![Analysis: treemap](screenshots/treemap-en.png)
@@ -61,7 +61,7 @@ content plugin (WDX) that adds folder-size columns to the file panel: that is a 
 | `D` | sizes as "size on disk" (rounded up to the cluster), rescans |
 | `X` | stop the scan |
 | `Backspace` | up one folder; at the top of the scan it scans the parent folder, up to the drive root |
-| mouse Back button | up one folder, like `Backspace` (with `RightClick=up` the right button too; Shift+right click then opens the menu) |
+| mouse Back button | up one folder, like `Backspace` (with `RightClick=up` a short right click too; the menu then opens on a right press held for half a second or on Shift+right click) |
 | right click | **context menu** with everything above (the keys are shown in it); on a row of the folder list or of the largest files also: open, copy path, show in the other Total Commander panel, show in Explorer, delete |
 | `Ctrl+E` / `Ctrl+C` | copy the table (TSV, for Excel) / copy the tab |
 | `T` / `G` | theme / language (`L` works too, but not in a Lister window) |
@@ -73,7 +73,7 @@ Click on a path copies it; **Shift+click** shows the file in Explorer, **Ctrl+cl
 
 ## Install
 
-1. Open `DiskInfo-1.7.zip` in Total Commander (Enter) and confirm, **or** Configuration → Options →
+1. Open `DiskInfo-1.7.1.zip` in Total Commander (Enter) and confirm, **or** Configuration → Options →
    Plugins → Lister plugins (WLX) → Add, pick `DiskInfo.wlx64`.
 2. To make it open on folders in Quick View, set its detect string to `EXT=""` and keep it above other
    plugins that also use `EXT=""` (e.g. VisualDirSize). The plugin refuses plain files unless you force it
@@ -100,7 +100,7 @@ Keys `G`, `V`, `T`, `D`, `I`, `K`, `E`, the sort menu and the view switch save t
 | `Everything` | `1`: take the scan from the Everything index when Everything is running (default `0`: read the disk) |
 | `Zoom` | size of the view in percent, `100` (default) to `300`; the plugin also follows the Windows scaling |
 | `Font` / `FontMono` | font of the view (default `Segoe UI`) / monospaced font of the text view (default `Cascadia Mono`, else `Consolas`) |
-| `RightClick` | `menu` (default) or `up`: the right button goes up a folder, Shift+right click opens the menu |
+| `RightClick` | `menu` (default) or `up`: a short right click goes up a folder, a right press held for half a second or Shift+right click opens the menu |
 | `SnapshotDir` / `ReportDir` | where snapshots / reports are written (default: `DiskInfo-snapshots` / `DiskInfo-reports` next to the plugin); environment variables work, e.g. `%TEMP%\DiskInfo-snapshots`; a relative path is next to the plugin |
 | `FilesToo` | `1` (default): F3 on a file and key `4` show the drive of the file; `0`: the plugin opens only on folders |
 
@@ -142,6 +142,12 @@ click a folder row to drill down.
 Not in the old plugins: volume and device information, NVMe health, duplicates, snapshots, size on disk, 32 and 64 bit builds, Ukrainian, Russian and English.
 
 ## Changes
+
+### 1.7.1
+- **~** `RightClick=up`: a right press held for half a second opens the menu (on release); a short click goes up
+- **~** Every folder tile of the treemap can be entered, also a folder without sub-folders
+- **~** Tiles have a minimum size (about 18 x 18 px at 100 %), so small folders can be clicked
+- **~** Graphic view: size, percent and file count after the bars and in the file type legend stand in aligned columns
 
 ### 1.7
 - **+** Zoom: `Ctrl+wheel`, `Ctrl+plus` / `Ctrl+minus` / `Ctrl+Num 0`, the "Zoom" submenu or `Zoom=` in the ini (100-300 %)

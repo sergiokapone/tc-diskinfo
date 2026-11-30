@@ -1,4 +1,4 @@
-DiskInfo 1.7 - Lister plugin for Total Commander (32 and 64 bit)
+DiskInfo 1.7.1 - Lister plugin for Total Commander (32 and 64 bit)
 =================================================================
 
 Detailed disk information plus a DirSizeCalc-style space analyzer with an
@@ -64,6 +64,10 @@ SETTINGS
   file is read on every open.
 
 CHANGES
+  1.7.1
+  [~] RightClick=up: a right press held for half a second opens the menu; a short click goes up.
+  [~] Every folder tile can be entered (also without sub-folders); tiles have a minimum size.
+  [~] Graphic view: size, percent and file count stand in aligned columns.
   1.7
   [+] Zoom: Ctrl+wheel, Ctrl+plus/minus, Ctrl+Num 0, menu "Zoom", Zoom= in the ini.
   [+] Font= and FontMono= in the ini.
