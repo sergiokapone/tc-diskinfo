@@ -1,4 +1,4 @@
-DiskInfo 1.6 - Lister plugin for Total Commander (32 and 64 bit)
+DiskInfo 1.7 - Lister plugin for Total Commander (32 and 64 bit)
 =================================================================
 
 Detailed disk information plus a DirSizeCalc-style space analyzer with an
@@ -31,7 +31,7 @@ USAGE
   F3 on any file - then press 4 / pick the plugin to inspect that file's drive.
   Keys: V graphic/text view, S scan folder, A scan whole drive, U find duplicates, Z save snapshot,
         H HTML report, Shift+H Markdown report, D size on disk, X stop,
-        K treemap on/off, O sort by size/name/type/date, M file filter, Delete to the Recycle Bin, W / Ctrl+click = other TC panel, E = Everything on/off (also in the status bar), Backspace = up (above the scanned folder too), right click = context menu (all actions, keys shown),
+        K treemap on/off, O sort by size/name/type/date, M file filter, Delete to the Recycle Bin, W / Ctrl+click = other TC panel, E = Everything on/off (also in the status bar), Backspace or the mouse Back button = up (above the scanned folder too), Ctrl+wheel / Ctrl+plus/minus, Ctrl+Num 0 = zoom, right click = context menu (all actions, keys shown),
         Ctrl+E copy table, Ctrl+C copy tab, T theme, G language, R rescan after a change,
         Left/Right/Tab switch tabs.
 
@@ -58,11 +58,20 @@ SETTINGS
   DiskInfo.ini (next to the plugin; see DiskInfo.ini.example): Language=auto|uk|ru|en,
   View=graphic|text, Theme=auto|dark|light, SizeOnDisk=0|1, Exclude=name1;name2,
   Sort=size|name|type|date, Filter=*.jpg;*.png, FilterExclude=0|1, AutoUpdate=0|1,
-  Hints=1|0, Treemap=1|0, Everything=0|1.
+  Hints=1|0, Treemap=1|0, Everything=0|1, Zoom=100..300, Font=, FontMono=, RightClick=menu|up,
+  SnapshotDir=, ReportDir= (e.g. %TEMP%\DiskInfo-snapshots), FilesToo=1|0 (0 = folders only).
   The keys G, V, T, D, I, K, E, the sort menu and the view switch save the choice there; the
   file is read on every open.
 
 CHANGES
+  1.7
+  [+] Zoom: Ctrl+wheel, Ctrl+plus/minus, Ctrl+Num 0, menu "Zoom", Zoom= in the ini.
+  [+] Font= and FontMono= in the ini.
+  [+] Mouse Back button = up; RightClick=up makes the right button go up (Shift+right click = menu).
+  [+] SnapshotDir= and ReportDir= (environment variables allowed).
+  [+] FilesToo=0: open only on folders.
+  [+] Right-click menu: "Open DiskInfo.ini".
+
   1.6
   [+] Everything=1 (key E, menu "Use Everything"): the scan comes from the Everything index (1.4/1.5);
       off by default; folders excluded in Everything are missing; without Everything the disk is read.
