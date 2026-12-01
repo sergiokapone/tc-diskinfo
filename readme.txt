@@ -1,4 +1,4 @@
-DiskInfo 1.8 - Lister plugin for Total Commander (32 and 64 bit)
+DiskInfo 1.8.1 - Lister plugin for Total Commander (32 and 64 bit)
 =================================================================
 
 Detailed disk information plus a DirSizeCalc-style space analyzer with an
@@ -66,6 +66,9 @@ SETTINGS
   file is read on every open.
 
 CHANGES
+  1.8.1
+  [-] SATA SMART: C7 (UDMA CRC, a life-time counter) no longer makes the verdict and the
+      SmartCheck warning; the Device tab still shows the number.
   1.8
   [+] Device tab: SMART of SATA drives without admin rights (failure prediction, bad sectors,
       CRC errors, hours) and a verdict line for SATA and NVMe drives.
