@@ -1,4 +1,4 @@
-DiskInfo 1.9 - Lister plugin for Total Commander (32 and 64 bit)
+DiskInfo 1.9.1 - Lister plugin for Total Commander (32 and 64 bit)
 =================================================================
 
 Detailed disk information plus a DirSizeCalc-style space analyzer with an
@@ -62,11 +62,17 @@ SETTINGS
   Sort=size|name|type|date, Filter=*.jpg;*.png, FilterExclude=0|1, AutoUpdate=0|1,
   Hints=1|0, Treemap=1|0, Everything=0|1, Zoom=100..300, Font=, FontMono=, RightClick=menu|up,
   SnapshotDir=, ReportDir= (e.g. %TEMP%\DiskInfo-snapshots), FilesToo=1|0 (0 = folders only),
-  SmartCheck=0|1 (1 = a warning in the tab bar when the drive is not healthy).
+  SmartCheck=0|1 (1 = a warning in the tab bar when the drive is not healthy),
+  GitActions=1|0 (0 = the menu of the Git tab only reads).
   The keys G, V, T, D, I, K, E, the sort menu and the view switch save the choice there; the
   file is read on every open.
 
 CHANGES
+  1.9.1
+  [+] Git tab: the changed / staged / new files are listed; the commit graph in the text view too.
+  [+] Git tab: right-click menu - add / unstage a file, add it to .gitignore or .git/info/exclude,
+      copy, Explorer, open a commit on GitHub. Nothing destructive. GitActions=0: read-only items.
+  [~] Git tab: the history list adds up all versions of a file.
   1.9
   [+] Git tab (only in a git work tree when git.exe is found): branch, upstream, origin,
       changed / staged / untracked files; sizes of .git, packs, LFS and ignored files (what

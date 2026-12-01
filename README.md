@@ -1,4 +1,4 @@
-# DiskInfo 1.9
+# DiskInfo 1.9.1
 
 **English** · [Українська](README_UA.md)
 
@@ -11,7 +11,7 @@ analysis (see [what they had and where it is here](#replaces-dirsizecalc-charts-
 disk/volume/device information, duplicates, snapshots and HTML/TXT reports. It does **not** replace the *DirSizeCalc*
 content plugin (WDX) that adds folder-size columns to the file panel: that is a different kind of plugin.
 
-**Download:** [Releases](https://github.com/sergiokapone/tc-diskinfo/releases) → `DiskInfo-1.9.zip`
+**Download:** [Releases](https://github.com/sergiokapone/tc-diskinfo/releases) → `DiskInfo-1.9.1.zip`
 (open it in Total Commander, press Enter, confirm — TC installs it).
 
 ![Analysis: treemap](screenshots/treemap-en.png)
@@ -25,7 +25,7 @@ content plugin (WDX) that adds folder-size columns to the file panel: that is a 
 | **All drives** | a card for every drive letter with a usage bar; click to inspect |
 | **Analysis** | background scan of a folder or a whole drive: treemap (click a folder to drill down), folder list with sub-folders **and files** (sort by size, name, type or date, Delete to the Recycle Bin), file mask filter, file types, heaviest extensions, files by age and by size, 30 largest files, what changed since the last snapshot; notices when the folder changes |
 | **Duplicates** | duplicate files in the folder, groups sorted by wasted space |
-| **Git** | only in a git work tree and when git.exe is found: branch, upstream (ahead / behind), origin, changed / staged / untracked files; sizes of `.git`, packs, LFS and the ignored files (what `git clean -X` would remove); what takes the space in the history (all versions of a file, also deleted ones); a commit graph of all branches (graphic view; a click copies the hash, `R` refreshes) |
+| **Git** | only in a git work tree and when git.exe is found: branch, upstream (ahead / behind), origin, the changed / staged / untracked files themselves (what is still to add); sizes of `.git`, packs, LFS and the ignored files (what `git clean -X` would remove); what takes the space in the history (all versions of a file, also deleted ones); a commit graph of all branches (also in the text view; a click copies the hash, `R` refreshes); a right-click menu: add / unstage a file, add it to `.gitignore` or `.git/info/exclude`, copy, Explorer, open a commit on GitHub (nothing destructive) |
 
 <table>
 <tr>
@@ -74,7 +74,7 @@ Click on a path copies it; **Shift+click** shows the file in Explorer, **Ctrl+cl
 
 ## Install
 
-1. Open `DiskInfo-1.9.zip` in Total Commander (Enter) and confirm, **or** Configuration → Options →
+1. Open `DiskInfo-1.9.1.zip` in Total Commander (Enter) and confirm, **or** Configuration → Options →
    Plugins → Lister plugins (WLX) → Add, pick `DiskInfo.wlx64`.
 2. To make it open on folders in Quick View, set its detect string to `EXT=""` and keep it above other
    plugins that also use `EXT=""` (e.g. VisualDirSize). The plugin refuses plain files unless you force it
@@ -105,6 +105,7 @@ Keys `G`, `V`, `T`, `D`, `I`, `K`, `E`, the sort menu and the view switch save t
 | `SnapshotDir` / `ReportDir` | where snapshots / reports are written (default: `DiskInfo-snapshots` / `DiskInfo-reports` next to the plugin); environment variables work, e.g. `%TEMP%\DiskInfo-snapshots`; a relative path is next to the plugin |
 | `FilesToo` | `1` (default): F3 on a file and key `4` show the drive of the file; `0`: the plugin opens only on folders |
 | `SmartCheck` | `1`: every time the viewer opens or the drive changes, a drive that is not healthy (SMART / NVMe health) gets a red warning in the tab bar; a click on it opens the Device tab (default `0`; also in the right-click menu) |
+| `GitActions` | `1` (default): the menu of the Git tab can stage / unstage a file and add it to `.gitignore` or `.git/info/exclude`; `0`: the Git tab only reads (copy / Explorer / GitHub in its menu) |
 
 ## Features in detail
 
@@ -144,6 +145,12 @@ click a folder row to drill down.
 Not in the old plugins: volume and device information, NVMe health, duplicates, snapshots, size on disk, 32 and 64 bit builds, Ukrainian, Russian and English.
 
 ## Changes
+
+### 1.9.1
+- **+** Git tab: the changed, staged and new files are listed (yellow: still to add, green: staged, red: conflict)
+- **+** Git tab: the commit graph is drawn with characters in the text view too
+- **+** Git tab: right-click menu on a file - add to the index, remove from the index (the file stays), add to `.gitignore` (this file / all `*.ext` / the folder) or to `.git/info/exclude`, copy the path, show in Explorer; on a commit - copy the hash or the message, open on GitHub. Nothing destructive (no restore, delete, commit, checkout). `GitActions=0` leaves only the read-only items
+- **~** Git tab: "what takes the space in the history" adds up all versions of a file instead of listing every version
 
 ### 1.9
 - **+** Git tab, only in a git work tree and when git.exe is found (otherwise no tab and no menu item): branch, upstream with ahead / behind, origin, changed / staged / untracked files and conflicts; sizes of `.git`, packs, loose objects, garbage, LFS and the ignored files with the 8 biggest (what `git clean -X` would remove); the 10 files that take the most space in the history (all their versions, also files deleted long ago); a commit graph of the 300 newest commits of all branches with branch and tag labels (graphic view only; a click on a row copies the hash). `R` or the menu refreshes. Read-only: git runs with `--no-optional-locks`, in the background

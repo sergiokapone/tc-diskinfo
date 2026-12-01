@@ -40,3 +40,5 @@ ReportDir=
 FilesToo=1
 ; SmartCheck: 1 = when the viewer opens or the drive changes, a drive that is not healthy (SMART / NVMe health) gets a red warning in the tab bar (a click opens the Device tab) | 0 (default) no warning; the Device tab always shows the drive health.
 SmartCheck=0
+; GitActions: 1 (default) = the right-click menu of the Git tab can stage / unstage a file and add it to .gitignore or .git/info/exclude (nothing destructive: no restore, delete or commit) | 0 = the Git tab only reads, its menu has only copy / Explorer / GitHub.
+GitActions=1
