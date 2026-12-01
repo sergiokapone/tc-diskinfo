@@ -1,4 +1,4 @@
-# DiskInfo 1.8.1
+# DiskInfo 1.9
 
 **English** · [Українська](README_UA.md)
 
@@ -11,7 +11,7 @@ analysis (see [what they had and where it is here](#replaces-dirsizecalc-charts-
 disk/volume/device information, duplicates, snapshots and HTML/TXT reports. It does **not** replace the *DirSizeCalc*
 content plugin (WDX) that adds folder-size columns to the file panel: that is a different kind of plugin.
 
-**Download:** [Releases](https://github.com/sergiokapone/tc-diskinfo/releases) → `DiskInfo-1.8.1.zip`
+**Download:** [Releases](https://github.com/sergiokapone/tc-diskinfo/releases) → `DiskInfo-1.9.zip`
 (open it in Total Commander, press Enter, confirm — TC installs it).
 
 ![Analysis: treemap](screenshots/treemap-en.png)
@@ -25,6 +25,7 @@ content plugin (WDX) that adds folder-size columns to the file panel: that is a 
 | **All drives** | a card for every drive letter with a usage bar; click to inspect |
 | **Analysis** | background scan of a folder or a whole drive: treemap (click a folder to drill down), folder list with sub-folders **and files** (sort by size, name, type or date, Delete to the Recycle Bin), file mask filter, file types, heaviest extensions, files by age and by size, 30 largest files, what changed since the last snapshot; notices when the folder changes |
 | **Duplicates** | duplicate files in the folder, groups sorted by wasted space |
+| **Git** | only in a git work tree and when git.exe is found: branch, upstream (ahead / behind), origin, changed / staged / untracked files; sizes of `.git`, packs, LFS and the ignored files (what `git clean -X` would remove); what takes the space in the history (all versions of a file, also deleted ones); a commit graph of all branches (graphic view; a click copies the hash, `R` refreshes) |
 
 <table>
 <tr>
@@ -73,7 +74,7 @@ Click on a path copies it; **Shift+click** shows the file in Explorer, **Ctrl+cl
 
 ## Install
 
-1. Open `DiskInfo-1.8.1.zip` in Total Commander (Enter) and confirm, **or** Configuration → Options →
+1. Open `DiskInfo-1.9.zip` in Total Commander (Enter) and confirm, **or** Configuration → Options →
    Plugins → Lister plugins (WLX) → Add, pick `DiskInfo.wlx64`.
 2. To make it open on folders in Quick View, set its detect string to `EXT=""` and keep it above other
    plugins that also use `EXT=""` (e.g. VisualDirSize). The plugin refuses plain files unless you force it
@@ -143,6 +144,10 @@ click a folder row to drill down.
 Not in the old plugins: volume and device information, NVMe health, duplicates, snapshots, size on disk, 32 and 64 bit builds, Ukrainian, Russian and English.
 
 ## Changes
+
+### 1.9
+- **+** Git tab, only in a git work tree and when git.exe is found (otherwise no tab and no menu item): branch, upstream with ahead / behind, origin, changed / staged / untracked files and conflicts; sizes of `.git`, packs, loose objects, garbage, LFS and the ignored files with the 8 biggest (what `git clean -X` would remove); the 10 files that take the most space in the history (all their versions, also files deleted long ago); a commit graph of the 300 newest commits of all branches with branch and tag labels (graphic view only; a click on a row copies the hash). `R` or the menu refreshes. Read-only: git runs with `--no-optional-locks`, in the background
+- **-** Duplicates: "Copy list" wrote "Zath" instead of "Path" in the TSV heading
 
 ### 1.8.1
 - **-** SATA SMART: C7 (UDMA CRC errors) no longer makes the verdict and the SmartCheck warning: it counts every transfer error of the drive's life and never goes back, so an old cable problem warned forever (CrystalDiskInfo does not rate it either). The Device tab still shows the number (thanks, Galizza and deus-ex)

@@ -1,4 +1,4 @@
-DiskInfo 1.8.1 - Lister plugin for Total Commander (32 and 64 bit)
+DiskInfo 1.9 - Lister plugin for Total Commander (32 and 64 bit)
 =================================================================
 
 Detailed disk information plus a DirSizeCalc-style space analyzer with an
@@ -12,6 +12,7 @@ TABS
               (partition table needs administrator rights); drive health with a
               verdict: NVMe health log or SMART of SATA drives
   Duplicates  duplicate files in the folder (see CHANGES, 1.3)
+  Git         only in a git work tree with git.exe found: status, sizes, history, commit graph
   All drives  cards for every drive letter with usage bars; click to inspect
   Analysis    background scan of a folder or whole drive:
               - interactive treemap, click a folder to drill down
@@ -66,6 +67,12 @@ SETTINGS
   file is read on every open.
 
 CHANGES
+  1.9
+  [+] Git tab (only in a git work tree when git.exe is found): branch, upstream, origin,
+      changed / staged / untracked files; sizes of .git, packs, LFS and ignored files (what
+      git clean -X would remove); what takes the space in the history (all versions of a file);
+      a commit graph of all branches (graphic view; a click copies the hash; R refreshes).
+  [-] Duplicates: the TSV heading said "Zath" instead of "Path".
   1.8.1
   [-] SATA SMART: C7 (UDMA CRC, a life-time counter) no longer makes the verdict and the
       SmartCheck warning; the Device tab still shows the number.
