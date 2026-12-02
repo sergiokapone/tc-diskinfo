@@ -1,4 +1,4 @@
-DiskInfo 1.9.2 - Lister plugin for Total Commander (32 and 64 bit)
+DiskInfo 1.9.3 - Lister plugin for Total Commander (32 and 64 bit)
 =================================================================
 
 Detailed disk information plus a DirSizeCalc-style space analyzer with an
@@ -68,6 +68,9 @@ SETTINGS
   file is read on every open.
 
 CHANGES
+  1.9.3
+  [-] "Files: on/off" (status bar, menu) did nothing in some cases: it switches directly now.
+  [~] Git tab, text view: the history list is aligned in columns.
   1.9.2
   [+] ShowFiles=0 (status bar "Files: on/off" or the right-click menu): the list shows folders only.
   [+] EverythingInstance=name: an Everything started with -instance name (it was not found before).

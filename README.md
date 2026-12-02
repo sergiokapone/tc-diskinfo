@@ -1,4 +1,4 @@
-# DiskInfo 1.9.2
+# DiskInfo 1.9.3
 
 **English** · [Українська](README_UA.md)
 
@@ -11,7 +11,7 @@ analysis (see [what they had and where it is here](#replaces-dirsizecalc-charts-
 disk/volume/device information, duplicates, snapshots and HTML/TXT reports. It does **not** replace the *DirSizeCalc*
 content plugin (WDX) that adds folder-size columns to the file panel: that is a different kind of plugin.
 
-**Download:** [Releases](https://github.com/sergiokapone/tc-diskinfo/releases) → `DiskInfo-1.9.2.zip`
+**Download:** [Releases](https://github.com/sergiokapone/tc-diskinfo/releases) → `DiskInfo-1.9.3.zip`
 (open it in Total Commander, press Enter, confirm — TC installs it).
 
 ![Analysis: treemap](screenshots/treemap-en.png)
@@ -74,7 +74,7 @@ Click on a path copies it; **Shift+click** shows the file in Explorer, **Ctrl+cl
 
 ## Install
 
-1. Open `DiskInfo-1.9.2.zip` in Total Commander (Enter) and confirm, **or** Configuration → Options →
+1. Open `DiskInfo-1.9.3.zip` in Total Commander (Enter) and confirm, **or** Configuration → Options →
    Plugins → Lister plugins (WLX) → Add, pick `DiskInfo.wlx64`.
 2. To make it open on folders in Quick View, set its detect string to `EXT=""` and keep it above other
    plugins that also use `EXT=""` (e.g. VisualDirSize). The plugin refuses plain files unless you force it
@@ -147,6 +147,10 @@ click a folder row to drill down.
 Not in the old plugins: volume and device information, NVMe health, duplicates, snapshots, size on disk, 32 and 64 bit builds, Ukrainian, Russian and English.
 
 ## Changes
+
+### 1.9.3
+- **-** "Files: on / off" in the status bar and "Files in the list" in the menu did nothing in some cases (they went through the key `F`, which the Lister window can take): they switch directly now
+- **~** Git tab, text view: the sizes and the number of versions in "what takes the space in the history" are right-aligned, so the columns line up
 
 ### 1.9.2
 - **+** `ShowFiles=0` (the "Files: on / off" item in the status bar, or "Files in the list" in the right-click menu): the list of the open folder shows folders only, to see just the sizes of folders. The key `F` is taken by the Lister window, so it is not used
