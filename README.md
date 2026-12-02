@@ -1,4 +1,4 @@
-# DiskInfo 1.9.1
+# DiskInfo 1.9.2
 
 **English** · [Українська](README_UA.md)
 
@@ -11,7 +11,7 @@ analysis (see [what they had and where it is here](#replaces-dirsizecalc-charts-
 disk/volume/device information, duplicates, snapshots and HTML/TXT reports. It does **not** replace the *DirSizeCalc*
 content plugin (WDX) that adds folder-size columns to the file panel: that is a different kind of plugin.
 
-**Download:** [Releases](https://github.com/sergiokapone/tc-diskinfo/releases) → `DiskInfo-1.9.1.zip`
+**Download:** [Releases](https://github.com/sergiokapone/tc-diskinfo/releases) → `DiskInfo-1.9.2.zip`
 (open it in Total Commander, press Enter, confirm — TC installs it).
 
 ![Analysis: treemap](screenshots/treemap-en.png)
@@ -74,7 +74,7 @@ Click on a path copies it; **Shift+click** shows the file in Explorer, **Ctrl+cl
 
 ## Install
 
-1. Open `DiskInfo-1.9.1.zip` in Total Commander (Enter) and confirm, **or** Configuration → Options →
+1. Open `DiskInfo-1.9.2.zip` in Total Commander (Enter) and confirm, **or** Configuration → Options →
    Plugins → Lister plugins (WLX) → Add, pick `DiskInfo.wlx64`.
 2. To make it open on folders in Quick View, set its detect string to `EXT=""` and keep it above other
    plugins that also use `EXT=""` (e.g. VisualDirSize). The plugin refuses plain files unless you force it
@@ -99,6 +99,8 @@ Keys `G`, `V`, `T`, `D`, `I`, `K`, `E`, the sort menu and the view switch save t
 | `FilterExclude` | `1`: count everything except the files matching `Filter` |
 | `AutoUpdate` | `1`: rescan by itself a few seconds after the folder stops changing (default `0`: a banner, click it or press `R`) |
 | `Everything` | `1`: take the scan from the Everything index when Everything is running (default `0`: read the disk) |
+| `EverythingInstance` | the name of an Everything started with `-instance name` (default empty: the normal Everything) |
+| `ShowFiles` | `1` (default): the folder list shows the files too; `0`: folders only (also the "Files: on / off" item in the status bar and "Files in the list" in the right-click menu) |
 | `Zoom` | size of the view in percent, `100` (default) to `300`; the plugin also follows the Windows scaling |
 | `Font` / `FontMono` | font of the view (default `Segoe UI`) / monospaced font of the text view (default `Cascadia Mono`, else `Consolas`) |
 | `RightClick` | `menu` (default) or `up`: a short right click goes up a folder, a right press held for half a second or Shift+right click opens the menu |
@@ -145,6 +147,10 @@ click a folder row to drill down.
 Not in the old plugins: volume and device information, NVMe health, duplicates, snapshots, size on disk, 32 and 64 bit builds, Ukrainian, Russian and English.
 
 ## Changes
+
+### 1.9.2
+- **+** `ShowFiles=0` (the "Files: on / off" item in the status bar, or "Files in the list" in the right-click menu): the list of the open folder shows folders only, to see just the sizes of folders. The key `F` is taken by the Lister window, so it is not used
+- **+** `EverythingInstance=name`: use an Everything started with `-instance name` (before, only the normal instance was found and the status bar said "Everything not available")
 
 ### 1.9.1
 - **+** Git tab: the changed, staged and new files are listed (yellow: still to add, green: staged, red: conflict)

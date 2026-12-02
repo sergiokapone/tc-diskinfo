@@ -26,6 +26,10 @@ Treemap=1
 AutoUpdate=0
 ; Everything: 0 (default) the scan reads the disk | 1 take files, sizes and dates from a running Everything (voidtools, 1.4 or 1.5); folders excluded in Everything are missing; without Everything the disk is read.  In the viewer: key E or the right-click menu.
 Everything=0
+; EverythingInstance: the name of an Everything started with -instance name (empty = the normal Everything).
+;EverythingInstance=
+; ShowFiles: 1 (default) the folder list shows the files too | 0 folders only.  In the viewer: "Files: on / off" in the status bar or "Files in the list" in the right-click menu.
+ShowFiles=1
 ; Zoom: size of the view in percent, 100 (default) .. 300.  In the viewer: Ctrl+wheel, Ctrl+plus / Ctrl+minus, Ctrl+Num 0, or "Zoom" in the right-click menu.
 Zoom=100
 ; Font: font of the view (default Segoe UI).  FontMono: monospaced font of the text view (default Cascadia Mono, else Consolas).
